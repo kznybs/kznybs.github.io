@@ -34,20 +34,27 @@
     .section-head h2{margin:0;font:700 12px var(--body);letter-spacing:.08em;text-transform:uppercase}
     .section-head span{color:var(--soft);font:9px var(--mono);letter-spacing:.08em}
     .list{border-top:1px solid var(--ink)}
-    .item{--mark:var(--hot);min-height:72px;display:grid;grid-template-columns:32px 42px minmax(0,1fr) 28px;align-items:center;gap:12px;padding:10px 3px;border-bottom:1px solid var(--rule);text-decoration:none;position:relative;transition:padding .22s ease,color .22s ease}
+    .item{--mark:var(--hot);min-height:72px;display:grid;grid-template-columns:32px 42px minmax(0,1fr) 28px;align-items:center;gap:12px;padding:10px 3px;border-bottom:1px solid var(--rule);text-decoration:none;position:relative}
     .item:nth-child(2){--mark:#607adf}.item:nth-child(3){--mark:#ce5275}.item:nth-child(4){--mark:#5362a9}
-    .item:before{content:'';position:absolute;left:-1px;top:11px;bottom:11px;width:3px;background:var(--mark);transform:scaleY(0);transform-origin:center;transition:transform .2s}
-    .item:hover,.item:focus-visible{padding-left:11px;color:var(--mark);outline:none}
-    .item:hover:before,.item:focus-visible:before{transform:scaleY(1)}
+    .item:before{content:'';position:absolute;left:-1px;top:11px;bottom:11px;width:3px;background:var(--mark);transform:scaleY(0);transform-origin:center}
     .item:focus-visible{outline:2px solid var(--mark);outline-offset:3px}
     .num{color:#969388;font:10px var(--mono)}
-    .icon{width:36px;height:36px;display:grid;place-items:center;border:1px solid var(--rule);font-size:17px;color:var(--ink);transition:background .2s,border-color .2s,color .2s;}
-    .item:hover .icon{background:var(--mark);border-color:var(--mark);color:#fff}
+    .icon{width:36px;height:36px;display:grid;place-items:center;border:1px solid var(--rule);font-size:17px;color:var(--ink)}
     .copy{min-width:0;display:flex;align-items:baseline;justify-content:space-between;gap:10px}
     .name{font-size:16px;font-weight:700;letter-spacing:-.035em}
     .handle{overflow:hidden;color:var(--soft);font:10px var(--mono);text-overflow:ellipsis;white-space:nowrap}
-    .out{justify-self:end;color:#89877d;font-size:12px;transition:transform .2s,color .2s}
-    .item:hover .out{color:var(--mark);transform:translate(2px,-2px)}
+    .out{justify-self:end;color:#89877d;font-size:12px}
+    @media(hover:hover) and (pointer:fine){
+      .item{transition:padding .22s ease,color .22s ease}
+      .item:before{transition:transform .2s}
+      .icon{transition:background .2s,border-color .2s,color .2s,transform .2s}
+      .out{transition:transform .2s,color .2s}
+      .item:hover,.item:focus-visible{padding-left:11px;color:var(--mark);outline:none}
+      .item:hover:before,.item:focus-visible:before{transform:scaleY(1)}
+      .item:hover .icon{background:var(--mark);border-color:var(--mark);color:#fff;transform:rotate(-5deg)}
+      .item:hover .out{color:var(--mark);transform:translate(2px,-2px)}
+    }
+    .item:focus-visible{outline:2px solid var(--mark);outline-offset:3px}
     .endmark{margin-top:20px;display:flex;align-items:center;gap:7px;color:var(--soft);font:9px var(--mono);letter-spacing:.12em;text-transform:uppercase}
     .endmark i{width:5px;height:5px;background:var(--hot);transform:rotate(45deg)}
     @media(min-width:800px){.page{width:min(100% - 64px,1240px);padding-top:30px}main{max-width:780px}.hero{padding-bottom:32px}h1{font-size:clamp(130px,16vw,190px)}.item{min-height:78px;grid-template-columns:38px 46px minmax(0,1fr) 34px;gap:15px}.icon{width:40px;height:40px}.name{font-size:18px}.handle{font-size:11px}}
